@@ -8,7 +8,7 @@
 Summary:	Javascript Bindings for Cinnamon
 Summary(pl.UTF-8):	Wiązania JavaScriptu dla środowiska Cinnamon
 Name:		cjs
-Version:	140.0
+Version:	140.3
 Release:	1
 Group:		Libraries
 # The following files contain code from Mozilla which
@@ -18,25 +18,26 @@ Group:		Libraries
 License:	MIT and (MPL v1.1 or GPL v2+ or LGPL v2+)
 #Source0Download: https://github.com/linuxmint/cjs/tags
 Source0:	https://github.com/linuxmint/cjs/archive/%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	1484d57d930b9c1ece3dd9284d421ea4
+# Source0-md5:	a64d854ca85150400d65c4221dfea0b2
 URL:		https://github.com/linuxmint/Cinnamon
 BuildRequires:	cairo-gobject-devel
-BuildRequires:	glib2-devel >= 1:2.66.0
+BuildRequires:	glib2-devel >= 1:2.86.0
 BuildRequires:	gobject-introspection-devel >= 1.71.0
 BuildRequires:	gtk4-devel >= 4.0
 BuildRequires:	libffi-devel >= 3.0
 BuildRequires:	libstdc++-devel >= 6:7
-BuildRequires:	meson >= 0.62.0
+BuildRequires:	meson >= 1.4
 BuildRequires:	mozjs140-devel >= 140
 BuildRequires:	ninja >= 1.5
 BuildRequires:	pkgconfig >= 1:0.14.0
 BuildRequires:	readline-devel
+BuildRequires:	rpm-build >= 4.6
 BuildRequires:	rpmbuild(macros) >= 2.042
 BuildRequires:	sed >= 4.0
 %{?with_sysprof:BuildRequires:	sysprof-devel >= 3.38}
 %{?with_systemtap:BuildRequires:	systemtap-sdt-devel}
-Requires:	glib2 >= 1:2.66.0
-Requires:	gobject-introspection >= 1.71.0
+Requires:	glib2%{?_isa} >= 1:2.86.0
+Requires:	gobject-introspection%{?_isa} >= 1.71.0
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 # dtrace script expects CPP to be cpp, not "gcc -E", so force it regardless of rpm version
@@ -57,12 +58,12 @@ oraz szkielecie GObject Introspection.
 Summary:	Development package for cjs
 Summary(pl.UTF-8):	Pakiet programistyczny cjs
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	cairo-gobject-devel
-Requires:	glib2-devel >= 1:2.66.0
-Requires:	gobject-introspection-devel >= 1.71.0
-Requires:	libffi-devel >= 3.0
-Requires:	mozjs140-devel >= 140
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	cairo-gobject-devel%{?_isa}
+Requires:	glib2-devel%{?_isa} >= 1:2.86.0
+Requires:	gobject-introspection-devel%{?_isa} >= 1.71.0
+Requires:	libffi-devel%{?_isa} >= 3.0
+Requires:	mozjs140-devel%{?_isa} >= 140
 %if %{without installed_tests}
 Obsoletes:	cjs-tests < %{version}-%{release}
 %endif
@@ -77,8 +78,8 @@ Pliki do tworzenia oprogramowania z użyciem cjs
 Summary:	Tests for the cjs package
 Summary(pl.UTF-8):	Testy dla pakietu cjs
 Group:		Development/Libraries
-Requires(post,postun):	glib2-devel >= 1:2.66.0
-Requires:	%{name}-devel = %{version}-%{release}
+Requires(post,postun):	glib2-devel >= 1:2.86.0
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description tests
 The cjs-tests package contains tests that can be used to verify the
@@ -94,6 +95,7 @@ Summary(pl.UTF-8):	Sondy systemtap/dtrace dla cjs
 Group:		Development/Tools
 Requires:	%{name} = %{version}-%{release}
 Requires:	systemtap-client
+BuildArch:	noarch
 
 %description -n systemtap-cjs
 systemtap/dtrace probes for cjs.
